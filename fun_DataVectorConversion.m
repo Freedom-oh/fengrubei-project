@@ -38,12 +38,10 @@ thisAssemParaVectorStruct = struct();
 
 % 直接引用的字段（假设 thisAssemParaStruct 有这些字段）
 % 这里列出所有一致的字段，但由于未指定，假设复制所有非转换字段
-% 用户说"与thisAssemParaStruct结构体中的字段名称一致的 可以直接引用"，但未列出具体哪些。
 % 为了完整性，假设复制整个结构体，然后覆盖转换字段。
 thisAssemParaVectorStruct = thisAssemParaStruct;
 
 % 添加或覆盖特定字段
-% engineId 和 isVibration 需要从输入或默认？查询中未指定来源，假设输入中有或添加默认。
 % 假设 thisAssemParaStruct 有 engineId 和 isVibration，如果没有，需要添加。
 if isfield(thisAssemParaStruct, 'engineId')
     thisAssemParaVectorStruct.engineId = thisAssemParaStruct.engineId;

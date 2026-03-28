@@ -93,6 +93,6 @@ expected_Trpaiir = [0.2*cosd(270), 0.2*sind(270), 0];
 assert(all(abs(assemParaVectorStruct.Trpaiir - expected_Trpaiir) < 1e-4), 'Trpaiir conversion error');
 
 % 如果所有断言通过，输出成功
-disp('All tests passed!');
+disp('GOOD JOB!');
 
 end
