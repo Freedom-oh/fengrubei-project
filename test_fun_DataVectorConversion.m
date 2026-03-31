@@ -6,91 +6,91 @@ function test_fun_DataVectorConversion()
 
 % 创建示例 assemParaStruct
 assemParaStruct = struct();
-assemParaStruct.engineId = 'XXXXXX-2';
+assemParaStruct.engineID = 'XXXXXX-2';
 assemParaStruct.isVibration = 0;
 
-% 添加一些示例字段
-assemParaStruct.Cma1 = 1.0; % mm
-assemParaStruct.Cmp1 = 45;  % degrees
-assemParaStruct.Paia1 = 0.5;
-assemParaStruct.Paip1 = 90;
-assemParaStruct.Tra1 = 0.2;
-assemParaStruct.Trp1 = 30;
-assemParaStruct.Dra1 = 0.3;
-assemParaStruct.Drp1 = 60;
+% 添加一些示例字段（缩写统一使用大写）
+assemParaStruct.CMA1 = 1.0; % mm
+assemParaStruct.CMP1 = 45;  % degrees
+assemParaStruct.PAIA1 = 0.5;
+assemParaStruct.PAIP1 = 90;
+assemParaStruct.TRA1 = 0.2;
+assemParaStruct.TRP1 = 30;
+assemParaStruct.DRA1 = 0.3;
+assemParaStruct.DRP1 = 60;
 
 % 一二级盘
-assemParaStruct.Cma_1 = 0.8;
-assemParaStruct.Cmp_1 = 120;
+assemParaStruct.CMA_1 = 0.8;
+assemParaStruct.CMP_1 = 120;
 
 % 三级盘轴
-assemParaStruct.Tra1F = 0.4;
-assemParaStruct.Trp1F = 15;
-assemParaStruct.Dra1R = 0.6;
-assemParaStruct.Drp1R = 75;
+assemParaStruct.TRA1F = 0.4;
+assemParaStruct.TRP1F = 15;
+assemParaStruct.DRA1R = 0.6;
+assemParaStruct.DRP1R = 75;
 
 % TR 和 CR
-assemParaStruct.('TrTrarT') = 0.7;
-assemParaStruct.('TrTrprT') = 45;
-assemParaStruct.('CrDrarN') = 0.9;
-assemParaStruct.('CrDrprN') = 135;
+assemParaStruct.('TRTTRAR') = 0.7;
+assemParaStruct.('TRTTRPR') = 45;
+assemParaStruct.('CRNDRAR') = 0.9;
+assemParaStruct.('CRNDRPR') = 135;
 
-assemParaStruct.Crcma = 1.1;
-assemParaStruct.Crcmp = 180;
-assemParaStruct.Trpaia = 0.2;
-assemParaStruct.Trpaip = 270;
+assemParaStruct.CRCMA = 1.1;
+assemParaStruct.CRCMP = 180;
+assemParaStruct.TRPAIAR = 0.2;
+assemParaStruct.TRPAIPR = 270;
 
 % 调用函数
 assemParaVectorStruct = fun_DataVectorConversion(assemParaStruct);
 
 % 验证直接引用的字段
-assert(strcmp(assemParaVectorStruct.engineId, 'XXXXXX-2'), 'engineId mismatch');
+assert(strcmp(assemParaVectorStruct.engineID, 'XXXXXX-2'), 'engineID mismatch');
 assert(assemParaVectorStruct.isVibration == 0, 'isVibration mismatch');
 
 % 验证转换
-% Cmo1: [1*cosd(45), 1*sind(45), 0] ≈ [0.7071, 0.7071, 0]
-expected_Cmo1 = [1*cosd(45), 1*sind(45), 0];
-assert(all(abs(assemParaVectorStruct.Cmo1 - expected_Cmo1) < 1e-4), 'Cmo1 conversion error');
+% CMO1: [1*cosd(45), 1*sind(45), 0] ≈ [0.7071, 0.7071, 0]
+expected_CMO1 = [1*cosd(45), 1*sind(45), 0];
+assert(all(abs(assemParaVectorStruct.CMO1 - expected_CMO1) < 1e-4), 'CMO1 conversion error');
 
-% Paii1
-expected_Paii1 = [0.5*cosd(90), 0.5*sind(90), 0];
-assert(all(abs(assemParaVectorStruct.Paii1 - expected_Paii1) < 1e-4), 'Paii1 conversion error');
+% PAII1
+expected_PAII1 = [0.5*cosd(90), 0.5*sind(90), 1];
+assert(all(abs(assemParaVectorStruct.PAII1 - expected_PAII1) < 1e-4), 'PAII1 conversion error');
 
-% Ei1
-expected_Ei1 = [0.2*cosd(30), 0.2*sind(30), 0];
-assert(all(abs(assemParaVectorStruct.Ei1 - expected_Ei1) < 1e-4), 'Ei1 conversion error');
+% EI1
+expected_EI1 = [0.2*cosd(30), 0.2*sind(30), 1];
+assert(all(abs(assemParaVectorStruct.EI1 - expected_EI1) < 1e-4), 'EI1 conversion error');
 
-% Co1
-expected_Co1 = [0.3*cosd(60), 0.3*sind(60), 0];
-assert(all(abs(assemParaVectorStruct.Co1 - expected_Co1) < 1e-4), 'Co1 conversion error');
+% CO1
+expected_CO1 = [0.3*cosd(60), 0.3*sind(60), 0];
+assert(all(abs(assemParaVectorStruct.CO1 - expected_CO1) < 1e-4), 'CO1 conversion error');
 
-% Cmo_1
-expected_Cmo_1 = [0.8*cosd(120), 0.8*sind(120), 0];
-assert(all(abs(assemParaVectorStruct.Cmo_1 - expected_Cmo_1) < 1e-4), 'Cmo_1 conversion error');
+% CMO_1
+expected_CMO_1 = [0.8*cosd(120), 0.8*sind(120), 0];
+assert(all(abs(assemParaVectorStruct.CMO_1 - expected_CMO_1) < 1e-4), 'CMO_1 conversion error');
 
-% Ei1F
-expected_Ei1F = [0.4*cosd(15), 0.4*sind(15), 0];
-assert(all(abs(assemParaVectorStruct.Ei1F - expected_Ei1F) < 1e-4), 'Ei1F conversion error');
+% EI1F
+expected_EI1F = [0.4*cosd(15), 0.4*sind(15), 1];
+assert(all(abs(assemParaVectorStruct.EI1F - expected_EI1F) < 1e-4), 'EI1F conversion error');
 
-% Co1R
-expected_Co1R = [0.6*cosd(75), 0.6*sind(75), 0];
-assert(all(abs(assemParaVectorStruct.Co1R - expected_Co1R) < 1e-4), 'Co1R conversion error');
+% CO1R
+expected_CO1R = [0.6*cosd(75), 0.6*sind(75), 0];
+assert(all(abs(assemParaVectorStruct.CO1R - expected_CO1R) < 1e-4), 'CO1R conversion error');
 
-% TrEirT
-expected_TrEirT = [0.7*cosd(45), 0.7*sind(45), 0];
-assert(all(abs(assemParaVectorStruct.('TrEirT') - expected_TrEirT) < 1e-4), 'TrEirT conversion error');
+% TRTEIR
+expected_TRTEIR = [0.7*cosd(45), 0.7*sind(45), 1];
+assert(all(abs(assemParaVectorStruct.('TRTEIR') - expected_TRTEIR) < 1e-4), 'TRTEIR conversion error');
 
-% CrCorN
-expected_CrCorN = [0.9*cosd(135), 0.9*sind(135), 0];
-assert(all(abs(assemParaVectorStruct.('CrCorN') - expected_CrCorN) < 1e-4), 'CrCorN conversion error');
+% CRNCOR
+expected_CRNCOR = [0.9*cosd(135), 0.9*sind(135), 0];
+assert(all(abs(assemParaVectorStruct.('CRNCOR') - expected_CRNCOR) < 1e-4), 'CRNCOR conversion error');
 
-% Crcmor
-expected_Crcmor = [1.1*cosd(180), 1.1*sind(180), 0];
-assert(all(abs(assemParaVectorStruct.Crcmor - expected_Crcmor) < 1e-4), 'Crcmor conversion error');
+% CRCMOR
+expected_CRCMOR = [1.1*cosd(180), 1.1*sind(180), 0];
+assert(all(abs(assemParaVectorStruct.CRCMOR - expected_CRCMOR) < 1e-4), 'CRCMOR conversion error');
 
-% Trpaiir
-expected_Trpaiir = [0.2*cosd(270), 0.2*sind(270), 0];
-assert(all(abs(assemParaVectorStruct.Trpaiir - expected_Trpaiir) < 1e-4), 'Trpaiir conversion error');
+% TRPAIIR
+expected_TRPAIIR = [0.2*cosd(270), 0.2*sind(270), 1];
+assert(all(abs(assemParaVectorStruct.TRPAIIR - expected_TRPAIIR) < 1e-4), 'TRPAIIR conversion error');
 
 % 如果所有断言通过，输出成功
 disp('Great job!');
